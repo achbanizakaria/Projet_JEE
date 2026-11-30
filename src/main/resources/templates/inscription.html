@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Inscription')}"></head>
-<body class="bg-light">
-<div class="container" style="max-width: 460px;">
-    <h1 class="h4 mt-5 mb-4 text-center">Créer un compte joueur</h1>
+<body class="auth-body">
+<main class="auth-wrap">
+    <div class="auth-brand">
+        <span class="brand-mark"><i class="bi bi-trophy-fill"></i></span>
+        <h1>Créer un compte joueur</h1>
+        <p>Rejoignez la plateforme et inscrivez votre équipe aux tournois.</p>
+    </div>
 
     <form th:action="@{/inscription}" th:object="${inscriptionForm}" method="post" class="card card-body">
         <label for="nom" class="form-label">Nom</label>
@@ -25,9 +29,9 @@
         <input type="password" id="confirmationMotDePasse" th:field="*{confirmationMotDePasse}" class="form-control">
         <div class="text-danger mb-2" th:if="${#fields.hasErrors('confirmationMotDePasse')}" th:errors="*{confirmationMotDePasse}"></div>
 
-        <button type="submit" class="btn btn-primary w-100 mt-3">Créer mon compte</button>
+        <button type="submit" class="btn btn-primary w-100 mt-3 py-2">Créer mon compte</button>
     </form>
-    <p class="text-center mt-3"><a th:href="@{/connexion}">Déjà inscrit ? Se connecter</a></p>
-</div>
+    <p class="text-center mt-4"><a class="fw-semibold" th:href="@{/connexion}">Déjà inscrit ? Se connecter</a></p>
+</main>
 </body>
 </html>

@@ -1,30 +1,56 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Accueil')}"></head>
-<body class="bg-light">
+<body>
 <nav th:replace="~{fragments/base :: navigation}"></nav>
-<div class="container" style="max-width: 720px;">
+<main class="container">
     <div th:replace="~{fragments/base :: messages}"></div>
-    <div class="card card-body">
-        <h1 class="h4">Bienvenue, <span th:text="${nom}">Prénom Nom</span></h1>
 
-        <div th:if="${organisateur}">
-            <p class="text-muted">Vous êtes organisateur.</p>
-            <a class="btn btn-primary me-2" th:href="@{/organisateur/clubs}">Gérer les clubs</a>
-            <a class="btn btn-primary" th:href="@{/organisateur/tournois}">Mes tournois</a>
-        </div>
+    <section class="hero">
+        <span class="role-chip" th:text="${organisateur} ? 'Organisateur' : 'Joueur'">Joueur</span>
+        <h1>Bienvenue, <span th:text="${nom}">Prénom Nom</span></h1>
+        <p th:if="${organisateur}">Vous êtes organisateur.</p>
+        <p th:if="${!organisateur and equipe == null}">Vous n'appartenez à aucune équipe pour le moment.</p>
+        <p th:if="${!organisateur and equipe != null}">
+            Équipe : <strong th:text="${equipe.nom}">Les Lions</strong>
+            (<span th:text="${equipe.club}">Club</span>) –
+            <span th:text="${capitaine} ? 'vous en êtes le capitaine' : 'vous êtes joueur'">joueur</span>
+        </p>
+    </section>
 
-        <div th:if="${!organisateur}">
-            <p th:if="${equipe == null}" class="text-muted">Vous n'appartenez à aucune équipe pour le moment.</p>
-            <p th:if="${equipe != null}">
-                Équipe : <strong th:text="${equipe.nom}">Les Lions</strong>
-                (<span th:text="${equipe.club}">Club</span>) –
-                <span th:text="${capitaine} ? 'vous en êtes le capitaine' : 'vous êtes joueur'">joueur</span>
-            </p>
-            <a class="btn btn-primary me-2" th:href="@{/joueur/equipe}">Mon équipe</a>
-            <a class="btn btn-primary" th:href="@{/joueur/tournois}">Tournois ouverts</a>
-        </div>
+    <div class="tile-grid" th:if="${organisateur}">
+        <a class="tile" th:href="@{/organisateur/clubs}">
+            <span class="tile-icon"><i class="bi bi-shield-shaded"></i></span>
+            <h2>Gérer les clubs</h2><p>Créer et modifier les clubs participants.</p>
+        </a>
+        <a class="tile" th:href="@{/organisateur/tournois}">
+            <span class="tile-icon"><i class="bi bi-trophy"></i></span>
+            <h2>Mes tournois</h2><p>Inscriptions, tirage au sort, résultats.</p>
+        </a>
+        <a class="tile" th:href="@{/consultation/tournois}">
+            <span class="tile-icon"><i class="bi bi-calendar3"></i></span>
+            <h2>Calendrier et classements</h2><p>Suivre les matchs et les groupes.</p>
+        </a>
     </div>
-</div>
+
+    <div class="tile-grid" th:if="${!organisateur}">
+        <a class="tile" th:href="@{/joueur/equipe}">
+            <span class="tile-icon"><i class="bi bi-people"></i></span>
+            <h2>Mon équipe</h2><p>Effectif, capitaine et logo.</p>
+        </a>
+        <a class="tile" th:href="@{/joueur/tournois}">
+            <span class="tile-icon"><i class="bi bi-trophy"></i></span>
+            <h2>Tournois ouverts</h2><p>Inscrire votre équipe à un tournoi.</p>
+        </a>
+        <a class="tile" th:href="@{/joueur/matchs}">
+            <span class="tile-icon"><i class="bi bi-flag"></i></span>
+            <h2>Mes matchs</h2><p>Compositions et feuilles de match.</p>
+        </a>
+        <a class="tile" th:href="@{/consultation/tournois}">
+            <span class="tile-icon"><i class="bi bi-calendar3"></i></span>
+            <h2>Calendrier et classements</h2><p>Suivre les matchs et les groupes.</p>
+        </a>
+    </div>
+</main>
 </body>
 </html>

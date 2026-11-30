@@ -1,10 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Mot de passe')}"></head>
-<body class="bg-light">
-<div class="container" style="max-width: 460px;">
-    <h1 class="h4 mt-5 mb-3 text-center">Changer mon mot de passe</h1>
-    <p class="text-muted text-center">Si votre capitaine vous a donné un mot de passe temporaire, remplacez-le avant de continuer.</p>
+<body class="auth-body">
+<main class="auth-wrap">
+    <div class="auth-brand">
+        <span class="brand-mark"><i class="bi bi-trophy-fill"></i></span>
+        <h1>Changer mon mot de passe</h1>
+        <p>Si votre capitaine vous a donné un mot de passe temporaire, remplacez-le avant de continuer.</p>
+    </div>
 
     <form th:action="@{/mot-de-passe}" th:object="${motDePasseForm}" method="post" class="card card-body">
         <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}">
@@ -22,8 +25,8 @@
         <input type="password" id="confirmationNouveauMotDePasse" th:field="*{confirmationNouveauMotDePasse}" class="form-control">
         <div class="text-danger mb-2" th:if="${#fields.hasErrors('confirmationNouveauMotDePasse')}" th:errors="*{confirmationNouveauMotDePasse}"></div>
 
-        <button type="submit" class="btn btn-primary w-100 mt-3">Enregistrer</button>
+        <button type="submit" class="btn btn-primary w-100 mt-3 py-2">Enregistrer</button>
     </form>
-</div>
+</main>
 </body>
 </html>

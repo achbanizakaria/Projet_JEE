@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Feuille de résultat')}"></head>
-<body class="bg-light">
+<body>
 <nav th:replace="~{fragments/base :: navigation}"></nav>
 <main class="container">
     <h1 class="h4" th:text="|Résultat · ${detail.match.equipe1} – ${detail.match.equipe2}|"></h1>

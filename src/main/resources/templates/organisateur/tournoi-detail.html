@@ -1,36 +1,30 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Tournoi')}"></head>
-<body class="bg-light">
+<body>
 <nav th:replace="~{fragments/base :: navigation}"></nav>
 <div class="container">
     <div th:replace="~{fragments/base :: messages}"></div>
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h4 m-0" th:text="${tournoi.nom}">Coupe</h1>
-        <span class="badge text-bg-primary fs-6" th:text="#{${'statut.tournoi.' + tournoi.statut}}">Inscriptions ouvertes</span>
+        <span class="pill" th:classappend="${'pill-' + tournoi.statut}" th:text="#{${'statut.tournoi.' + tournoi.statut}}">Inscriptions ouvertes</span>
     </div>
 
-    <div class="card card-body mb-4">
-        <div class="row">
-            <div class="col-md-6">
-                <p class="mb-1"><strong>Sport :</strong> <span th:text="${tournoi.sport}">Football à 5</span></p>
-                <p class="mb-1"><strong>Période :</strong>
-                    <span th:text="${#temporals.format(tournoi.dateDebut, 'dd/MM/yyyy')}">10/01/2027</span> au
-                    <span th:text="${#temporals.format(tournoi.dateFin, 'dd/MM/yyyy')}">20/01/2027</span></p>
-                <p class="mb-1"><strong>Groupes :</strong> <span th:text="${tournoi.nbGroupes}">4</span>
-                    (<span th:text="${tournoi.nbQualifiesParGroupe}">2</span> qualifiés par groupe)</p>
-            </div>
-            <div class="col-md-6">
-                <p class="mb-1"><strong>Matchs :</strong> <span th:text="${tournoi.dureeMatchMinutes}">30</span> min,
-                    repos <span th:text="${tournoi.reposMinutes}">0</span> min</p>
-                <p class="mb-1"><strong>Stade ouvert :</strong>
-                    <span th:text="${#temporals.format(tournoi.heureOuverture, 'HH:mm')}">12:30</span> –
-                    <span th:text="${#temporals.format(tournoi.heureFermeture, 'HH:mm')}">14:30</span></p>
-                <p class="mb-1"><strong>Score de forfait :</strong> <span th:text="${tournoi.scoreForfait}">3</span>–0</p>
-            </div>
-        </div>
-    </div>
+    <dl class="meta-grid mb-4">
+        <div class="meta"><dt>Sport</dt><dd th:text="${tournoi.sport}">Football à 5</dd></div>
+        <div class="meta"><dt>Période</dt><dd>
+            <span th:text="${#temporals.format(tournoi.dateDebut, 'dd/MM/yyyy')}">10/01/2027</span> au
+            <span th:text="${#temporals.format(tournoi.dateFin, 'dd/MM/yyyy')}">20/01/2027</span></dd></div>
+        <div class="meta"><dt>Groupes</dt><dd><span th:text="${tournoi.nbGroupes}">4</span>
+            (<span th:text="${tournoi.nbQualifiesParGroupe}">2</span> qualifiés par groupe)</dd></div>
+        <div class="meta"><dt>Matchs</dt><dd><span th:text="${tournoi.dureeMatchMinutes}">30</span> min,
+            repos <span th:text="${tournoi.reposMinutes}">0</span> min</dd></div>
+        <div class="meta"><dt>Stade ouvert</dt><dd>
+            <span th:text="${#temporals.format(tournoi.heureOuverture, 'HH:mm')}">12:30</span> –
+            <span th:text="${#temporals.format(tournoi.heureFermeture, 'HH:mm')}">14:30</span></dd></div>
+        <div class="meta"><dt>Score de forfait</dt><dd><span th:text="${tournoi.scoreForfait}">3</span>–0</dd></div>
+    </dl>
 
     <!-- Tirage possible : au moins (groupes × max(2, qualifiés par groupe)) équipes validées -->
     <div class="alert alert-info" th:if="${tournoi.statut.name() == 'INSCRIPTION_CLOSE'}"
@@ -40,9 +34,9 @@
         <span th:text="${minimum}">8</span> pour effectuer le tirage au sort.
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-2">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h2 class="h5 m-0">Inscriptions</h2>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
             <form th:if="${tournoi.statut.name() == 'INSCRIPTION_OUVERTE'}"
                   th:action="@{/organisateur/tournois/{id}/cloturer-inscriptions(id=${tournoi.id})}" method="post"
                   onsubmit="return confirm('Clôturer les inscriptions ? Plus aucune demande ne sera possible.');">
@@ -79,7 +73,7 @@
             <td th:text="${i.capitaines}" th:classappend="${i.capitaines != 1} ? 'text-danger fw-bold'">1</td>
             <td th:text="${#temporals.format(i.dateInscription, 'dd/MM/yyyy')}">10/12/2026</td>
             <td>
-                <span th:text="#{${'statut.inscription.' + i.statut}}">En attente</span>
+                <span class="pill" th:classappend="${'pill-' + i.statut}" th:text="#{${'statut.inscription.' + i.statut}}">En attente</span>
                 <div class="small text-muted" th:if="${i.motifRefus != null}" th:text="'Motif : ' + ${i.motifRefus}"></div>
                 <div class="small text-muted" th:if="${i.motifRetrait != null}" th:text="${i.motifRetrait}"></div>
             </td>
@@ -127,7 +121,7 @@
             <button class="btn btn-primary">Clôturer le tournoi</button>
         </form>
     </section>
-    <a class="btn btn-link" th:href="@{/organisateur/tournois}">← Retour aux tournois</a>
+    <a class="btn btn-link px-0" th:href="@{/organisateur/tournois}"><i class="bi bi-arrow-left me-1"></i>Retour aux tournois</a>
 </div>
 </body>
 </html>

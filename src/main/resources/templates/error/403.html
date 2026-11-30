@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Accès refusé')}"></head>
-<body class="bg-light">
+<body>
 <nav th:replace="~{fragments/base :: navigation}"></nav>
-<div class="container text-center" style="max-width: 560px;">
+<main class="container state-page">
+    <span class="state-icon"><i class="bi bi-shield-lock"></i></span>
     <h1 class="h3">Accès refusé</h1>
     <p class="text-muted" th:text="${message != null} ? ${message} : 'Vous n’avez pas le droit d’accéder à cette page.'">Vous n’avez pas le droit d’accéder à cette page.</p>
-    <a class="btn btn-primary" th:href="@{/}">Retour à l'accueil</a>
-</div>
+    <a class="btn btn-primary mt-2" th:href="@{/}">Retour à l'accueil</a>
+</main>
 </body>
 </html>

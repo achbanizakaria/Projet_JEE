@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/base :: tete('Tournois')}"></head>
-<body class="bg-light">
+<body>
 <nav th:replace="~{fragments/base :: navigation}"></nav>
 <div class="container">
     <div th:replace="~{fragments/base :: messages}"></div>
@@ -20,7 +20,7 @@
             <td th:text="${#temporals.format(t.dateFin, 'dd/MM/yyyy')}">20/01/2027</td>
             <td>
                 <div th:if="${demande != null}">
-                    <span th:text="#{${'statut.inscription.' + demande.statut}}">En attente</span>
+                    <span class="pill" th:classappend="${'pill-' + demande.statut}" th:text="#{${'statut.inscription.' + demande.statut}}">En attente</span>
                     <div class="small text-muted" th:if="${demande.motifRefus != null}" th:text="'Motif : ' + ${demande.motifRefus}"></div>
                     <div class="small text-muted" th:if="${demande.motifRetrait != null}" th:text="${demande.motifRetrait}"></div>
                 </div>

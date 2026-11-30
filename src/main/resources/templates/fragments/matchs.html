@@ -13,15 +13,15 @@
             <span th:if="${m.groupe != null}" th:text="'Groupe ' + ${m.groupe}">Groupe A</span>
             <span th:if="${m.groupe == null}" th:text="#{${'phase.match.' + m.phase}}">Finale</span>
         </td>
-        <td class="text-end" th:text="${m.equipe1}">Équipe 1</td>
+        <td class="text-end team" th:text="${m.equipe1}">Équipe 1</td>
         <td class="text-center">
-            <span th:if="${m.score1 != null}" th:text="${m.score1} + ' – ' + ${m.score2}">2 – 1</span>
+            <span th:if="${m.score1 != null}" class="score" th:text="${m.score1} + ' – ' + ${m.score2}">2 – 1</span>
             <span th:if="${m.score1 == null}" class="text-muted">vs</span>
             <div class="small text-muted" th:if="${m.tirs1 != null}" th:text="'tirs au but : ' + ${m.tirs1} + ' – ' + ${m.tirs2}"></div>
         </td>
-        <td th:text="${m.equipe2}">Équipe 2</td>
-        <td th:text="#{${'statut.match.' + m.statut}}">Planifié</td>
-        <td><a th:href="@{/consultation/matchs/{id}(id=${m.id})}">Feuille de match</a></td>
+        <td class="team" th:text="${m.equipe2}">Équipe 2</td>
+        <td><span class="pill" th:classappend="${'pill-' + m.statut}" th:text="#{${'statut.match.' + m.statut}}">Planifié</span></td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" th:href="@{/consultation/matchs/{id}(id=${m.id})}">Feuille de match</a></td>
     </tr>
     </tbody>
 </table>
